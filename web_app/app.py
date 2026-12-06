@@ -20,7 +20,7 @@ from constraint_cases import CASES
 
 app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)      # set SECRET_KEY in production so logins survive restarts
-app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=bool(os.environ.get("RENDER")),
+app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", SESSION_COOKIE_SECURE=bool((os.environ.get("RENDER") or os.environ.get("VERCEL"))),
                   MAX_CONTENT_LENGTH=1024 * 1024)
 app.teardown_appcontext(db.close)
 
