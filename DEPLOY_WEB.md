@@ -1,5 +1,9 @@
 # Put PharmaCare on the internet (free) - easy steps
 
+> **What was actually used:** GitHub + Neon (database) + **Vercel** (website, free, no card). Render and Hugging Face Docker now ask for a card or payment in some regions.
+> Vercel steps: New Project -> import the repo -> Root Directory `web_app` -> add `DATABASE_URL`, `SECRET_KEY`, `PHARMACY_SIGNUP_CODE` -> Deploy.
+> (Static files are served from `web_app/public/static`, as Vercel requires.)
+
 You will use three free services. No credit card is needed for any of them (check at sign-up):
 **GitHub** (keeps the code) -> **Neon** (the PostgreSQL database) -> **Render** (runs the website).
 Result: a link like `https://pharmacare-xxxx.onrender.com` that anyone can open.

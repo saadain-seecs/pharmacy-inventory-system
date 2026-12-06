@@ -32,6 +32,8 @@ The scripts use MySQL 8 syntax; `INTERSECT`/`EXCEPT` (Q18, Q19) need MySQL 8.0.3
 MongoDB pipelines were verified on the `mongomock` emulator, not a real server.
 
 ## Website version (public link)
+**Live demo:** https://pharmacy-inventory-system-three-liard.vercel.app/login
+
 `web_app/` is the same system as a Flask website on the PostgreSQL port (`postgres/pg_01..03` + `pg_06_web_extras.sql`).
 Run locally: see `web_app/README_WEB.md`. Put it online for free (GitHub + Neon + Render): see `DEPLOY_WEB.md`.
 Tests: `web_app/tests/test_web.py` (96 checks). `tools/make_web_cases.py` builds the PostgreSQL version of the 60 wrong-input cases.
