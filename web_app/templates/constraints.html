@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% from "macros.html" import flashes %}{% block content %}
+<div class="top"><div><h1>Constraint Tester</h1><p class="sub">Wrong inputs on purpose - the database must refuse every one. Each test runs inside a transaction that is rolled back: nothing is saved.</p></div>
+<form method="post">{{ csrf_field() }}<input type="hidden" name="action" value="all"><button class="btn p">▶ Run all {{ results|length }} tests</button></form></div>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)"><div class="stat"><small>Tests</small><b>{{ results|length }}</b></div><div class="stat green"><small>Behaved correctly</small><b>{{ good if ran else '-' }}</b></div><div class="stat {{ 'red' if bad }}"><small>Problems</small><b>{{ bad if ran else '-' }}</b></div></div>
+<div class="card"><h2>Try your own wrong input <span class="hint">(one INSERT / UPDATE / DELETE - always rolled back)</span></h2>
+<form method="post" class="bar">{{ csrf_field() }}<input type="hidden" name="action" value="free"><input name="sql" value="{{ sql }}" style="flex:1;min-width:260px" class="mono" placeholder="INSERT INTO products (name, category_id, unit_price) VALUES ('Test', 1, -5)"><button class="btn n">Try it</button></form>
+{% if free %}<div class="flash {{ free[0] }}">{{ free[1] }}</div>{% endif %}</div>
+<div class="tw"><table><thead><tr><th>#</th><th>Rule type</th><th>Wrong input tried</th><th>Result</th><th>What the database answered</th></tr></thead><tbody>
+{% for r in results %}<tr><td>{{ r.n }}</td><td class="nw">{{ r.group }}</td><td><details><summary>{{ r.title }}</summary><div class="mono muted" style="margin-top:6px">{% for s in r.sql %}{{ s }};<br>{% endfor %}<br><b>Rule:</b> {{ r.rule }}</div></details></td>
+<td class="nw"><span class="tag {{ r.outcome.split()[0] if r.ok is not none else '' }}">{{ ('✔ ' if r.ok else '✘ ') if r.ok is not none }}{{ r.outcome.title() }}</span></td><td class="mono">{{ r.message }}</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

@@ -1,0 +1,8 @@
+{% macro flashes() %}{% for cat, msg in get_flashed_messages(with_categories=true) %}<div class="flash {{ cat }}">{{ msg }}</div>{% endfor %}{% endmacro %}
+{% macro table(rows, skip=[], tags=[], moneycols=[]) %}
+<div class="tw"><table>
+{% if rows %}<thead><tr>{% for k in rows[0].keys() if k not in skip %}<th class="{{ 'r' if k in moneycols }}">{{ k|pretty }}</th>{% endfor %}</tr></thead>
+<tbody>{% for r in rows %}<tr>{% for k, v in r.items() if k not in skip %}<td class="{{ 'r nw' if k in moneycols }}">{% if k in tags %}<span class="tag {{ v|string|replace(' ', '')|replace('Out of stock','Out') }}">{{ v }}</span>{% elif k in moneycols %}{{ v|money }}{% else %}{{ v|fmt }}{% endif %}</td>{% endfor %}</tr>{% endfor %}</tbody>
+{% else %}<tbody><tr><td class="muted">Nothing to show.</td></tr></tbody>{% endif %}
+</table></div>
+{% endmacro %}

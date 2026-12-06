@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% from "macros.html" import flashes %}
+{% macro field(f) %}<div class="{{ 'chk' if f.kind == 'checkbox' }}" {% if f.role %}data-role="{{ f.role }}"{% endif %}>
+{% if f.kind == 'checkbox' %}<input type="checkbox" name="{{ f.name }}" id="f_{{ f.name }}" {{ 'checked' if f.value or (f.value is none and 'true' in f.default_text) }}><label for="f_{{ f.name }}">{{ f.label }}</label>
+{% else %}<label>{{ f.label }}{% if f.required %} *{% endif %}</label>
+{% if f.kind == 'select' %}<select name="{{ f.name }}">{% if f.nullable or not f.required %}<option value="">{{ '(none)' if f.nullable else '- choose -' }}</option>{% else %}<option value="">- choose -</option>{% endif %}
+{% for v, l in f.options %}<option value="{{ v }}" {{ 'selected' if f.value is not none and f.value|string == v }}>{{ l }}</option>{% endfor %}</select>
+{% else %}<input name="{{ f.name }}" type="{{ f.kind }}" {% if f.kind == 'number' %}step="any"{% endif %} value="{{ '' if f.value is none else f.value }}">{% endif %}{% endif %}</div>{% endmacro %}
+{% block content %}
+<h1>{{ title }}</h1><p class="sub">The page does not pre-check your input on purpose - the <b>database</b> accepts or refuses it (try a wrong value to see its rule).</p>
+<form method="post" class="card" novalidate>{{ csrf_field() }}<div class="form">{% for f in fields %}{{ field(f) }}{% endfor %}{% for f in extras %}{{ field(f) }}{% endfor %}</div>
+<p style="margin-top:18px"><button class="btn p">Save</button> <a class="btn" href="{{ url_for('crud_list', ent_name=ent_name) }}">Cancel</a></p></form>{% endblock %}

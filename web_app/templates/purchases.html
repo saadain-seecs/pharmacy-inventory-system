@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "macros.html" import flashes %}{% block content %}
+<h1>Purchases</h1><p class="sub">Receiving stock runs <code>sp_receive_stock</code>: one purchase order and its batches are created together.</p>
+<form method="post" class="card" novalidate>{{ csrf_field() }}<h2>Receive stock from a supplier</h2>
+<div class="form" style="margin-bottom:14px"><div><label>Supplier</label><select name="supplier_id"><option value="">- choose -</option>{% for s in suppliers %}<option value="{{ s.supplier_id }}">{{ s.name }}</option>{% endfor %}</select></div>
+<div><label>Order date</label><input type="date" name="order_date" value="{{ today }}"></div></div>
+<div class="lines" id="plines">
+{% macro row() %}<div class="line po"><select name="product_id"><option value="">- medicine -</option>{% for p in products %}<option value="{{ p.product_id }}">{{ p.name }}</option>{% endfor %}</select>
+<input name="qty" type="number" placeholder="Qty"><input name="cost_price" type="number" step="any" placeholder="Cost price"><input name="expiry_date" type="date" title="Expiry date"><input name="batch_no" placeholder="Batch no."><button type="button" class="btn s d" data-remove>✕</button></div>{% endmacro %}
+{{ row() }}<template>{{ row() }}</template></div>
+<button type="button" class="btn s" data-add="#plines">+ Add line</button> <button class="btn p" style="margin-left:8px">Receive stock</button></form>
+<h2 style="color:var(--navy)">Purchase orders</h2>
+<div class="tw"><table><thead><tr><th>#</th><th>Supplier</th><th>Date</th><th>Status</th><th class="r">Total cost</th><th class="r">Batches</th><th></th></tr></thead><tbody>
+{% for o in orders %}<tr><td><a href="{{ url_for('purchase', po_id=o.id) }}">#{{ o.id }}</a></td><td>{{ o.supplier }}</td><td>{{ o.order_date }}</td><td><span class="tag {{ o.status }}">{{ o.status }}</span></td><td class="r">{{ o.total_cost|money }}</td><td class="r">{{ o.batches }}</td>
+<td class="nw">{% if o.status == 'Pending' %}<form method="post" action="{{ url_for('purchase_cancel', po_id=o.id) }}" style="display:inline" data-confirm="Cancel this order?">{{ csrf_field() }}<button class="btn s d">Cancel</button></form>{% endif %}</td></tr>{% endfor %}</tbody></table></div>{% endblock %}

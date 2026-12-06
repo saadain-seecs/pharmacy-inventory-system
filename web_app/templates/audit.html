@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block content %}
+<div class="top"><div><h1>Audit Log</h1><p class="sub">Who added, changed or deleted what, and when - written by database triggers.</p></div><a class="btn" href="{{ url_for('audit', csv=1, **f) }}">Export CSV</a></div>
+<div class="grid" style="grid-template-columns:repeat(3,1fr)"><div class="stat green"><small>Added</small><b>{{ stats.INSERT }}</b></div><div class="stat orange"><small>Changed</small><b>{{ stats.CHANGE }}</b></div><div class="stat red"><small>Deleted</small><b>{{ stats.DELETE }}</b></div></div>
+<form class="bar" method="get"><input name="q" value="{{ f.q }}" placeholder="Search user, record, value..." style="width:260px">
+<select name="table"><option value="">All tables</option>{% for t in tables %}<option {{ 'selected' if f.table == t }}>{{ t }}</option>{% endfor %}</select>
+<select name="action"><option value="">All actions</option>{% for a in ['INSERT', 'UPDATE', 'DELETE', 'PRICE_CHANGE', 'SIGNUP', 'PASSWORD_CHANGE'] %}<option {{ 'selected' if f.action == a }}>{{ a }}</option>{% endfor %}</select>
+<select name="period"><option value="">All time</option><option value="today" {{ 'selected' if f.period == 'today' }}>Today</option><option value="7" {{ 'selected' if f.period == '7' }}>Last 7 days</option><option value="30" {{ 'selected' if f.period == '30' }}>Last 30 days</option></select>
+<button class="btn p">Filter</button></form>
+<div class="tw"><table><thead><tr><th>#</th><th>When</th><th>Who</th><th>Table</th><th class="r">Record</th><th>Action</th><th>Before</th><th>After</th></tr></thead><tbody>
+{% for r in rows %}<tr><td>{{ r.log_id }}</td><td class="nw">{{ r.changed_at|fmt }}</td><td>{{ r.changed_by }}</td><td>{{ r.table_name }}</td><td class="r">{{ r.record_id }}</td><td><span class="tag {{ r.action }}">{{ r.action }}</span></td><td class="mono">{{ r.old_value or '-' }}</td><td class="mono">{{ r.new_value or '-' }}</td></tr>
+{% else %}<tr><td colspan="8" class="muted">No entries yet - add, change or delete something and it will appear here.</td></tr>{% endfor %}</tbody></table></div>
+<p class="hint">Newest 500 entries shown; times are server time (UTC). Not logged on purpose: values the database maintains itself (stock quantity, order and bill totals) and passwords.</p>{% endblock %}

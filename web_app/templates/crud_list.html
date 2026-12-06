@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% from "macros.html" import flashes %}{% block content %}
+<div class="top"><div><h1>{{ ent.title }}</h1><p class="sub">Add, edit and delete - the database checks every value.</p></div>
+<div><a class="btn p" href="{{ url_for('crud_new', ent_name=ent_name) }}">+ New {{ ent.one }}</a></div></div>
+<form class="bar" method="get"><input name="q" value="{{ term }}" placeholder="Search..." style="width:280px"><button class="btn">Search</button><a class="btn" href="{{ url_for('crud_list', ent_name=ent_name, csv=1, q=term) }}">Export CSV</a></form>
+<div class="tw"><table>{% if rows %}<thead><tr>{% for k in rows[0].keys() %}<th class="{{ 'r' if k in ('price', 'in_stock', 'reorder_level', 'medicines') }}">{{ k|pretty }}</th>{% endfor %}<th></th></tr></thead>
+<tbody>{% for r in rows %}<tr>{% for k, v in r.items() %}<td class="{{ 'r' if k in ('price', 'in_stock', 'reorder_level', 'medicines') }}">{% if k == 'price' %}{{ v|money }}{% elif k in ('active', 'rx') %}<span class="tag {{ 'ok' if v else '' }}">{{ v|fmt }}</span>{% else %}{{ v|fmt }}{% endif %}</td>{% endfor %}
+<td class="nw"><a class="btn s" href="{{ url_for('crud_edit', ent_name=ent_name, rid=r.id) }}">Edit</a>
+<form method="post" action="{{ url_for('crud_delete', ent_name=ent_name, rid=r.id) }}" style="display:inline" data-confirm="Delete this {{ ent.one }}?">{{ csrf_field() }}<button class="btn s d">Delete</button></form></td></tr>{% endfor %}</tbody>
+{% else %}<tbody><tr><td class="muted">Nothing found.</td></tr></tbody>{% endif %}</table></div><p class="hint">{{ rows|length }} record{{ '' if rows|length == 1 else 's' }}</p>{% endblock %}

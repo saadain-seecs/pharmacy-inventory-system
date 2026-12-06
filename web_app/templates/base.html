@@ -1,0 +1,15 @@
+{% from "macros.html" import flashes %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title or 'PharmaCare' }} - PharmaCare</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="app">
+<input type="checkbox" id="m" class="menu"><label for="m" class="menu-l">☰ PharmaCare</label>
+<aside class="side">
+  <div class="brand"><div class="logo">+</div><div><b>PharmaCare</b><small>Inventory &amp; Sales</small></div></div>
+  <nav>{% set seg = request.path.strip('/').split('/')[0] or 'dashboard' %}
+  {% for endpoint, label, key in NAV %}<a href="{{ url_for(endpoint, ent_name=key) if endpoint == 'crud_list' else url_for(endpoint) }}" class="{{ 'on' if seg == key }}">{{ label }}</a>{% endfor %}</nav>
+  <div class="me"><b>{{ full_name }}</b><span>Administrator · {{ user }}</span>
+    <div class="row"><a class="btn n s" href="{{ url_for('password') }}">Password</a>
+    <form method="post" action="{{ url_for('logout') }}" style="flex:1;display:flex">{{ csrf_field() }}<button class="btn n s" style="flex:1">Log out</button></form></div></div>
+</aside>
+<main>{{ flashes() }}{% block content %}{% endblock %}</main></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script></body></html>

@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "macros.html" import table %}{% block content %}
+<h1>Stock</h1><p class="sub">View <code>v_product_stock</code>: units on hand (expired batches are not counted as sellable).</p>
+<form class="bar" method="get"><input name="q" value="{{ term }}" placeholder="Search medicine or category..." style="width:280px">
+<select name="status" onchange="this.form.submit()"><option value="">All stock levels</option>{% for s in ['OK', 'Low', 'Out of stock'] %}<option {{ 'selected' if flt == s }}>{{ s }}</option>{% endfor %}</select><button class="btn">Search</button></form>
+{{ table(rows, skip=['id'], tags=['status']) }}<p class="hint">{{ rows|length }} medicines</p>{% endblock %}

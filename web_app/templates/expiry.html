@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% from "macros.html" import table %}{% block content %}
+<div class="top"><div><h1>Expiry</h1><p class="sub">Views <code>v_expiring_30_days</code> and <code>v_expired_stock</code>; alerts are written by <code>sp_refresh_stock_alerts</code>.</p></div>
+<form method="post">{{ csrf_field() }}<button class="btn p">⟳ Refresh alerts</button></form></div>
+<div class="card"><h2>Expiring within 30 days ({{ near|length }})</h2>{{ table(near, skip=['batch_id', 'product_id'], moneycols=['stock_value_at_cost']) }}</div>
+<div class="card"><h2>Already expired ({{ expired|length }})</h2>{{ table(expired, skip=['batch_id', 'product_id'], moneycols=['loss_at_cost']) }}</div>
+<div class="card"><h2>Alerts</h2>{{ table(alerts, tags=['alert_type']) }}</div>{% endblock %}

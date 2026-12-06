@@ -1,0 +1,20 @@
+{% from "macros.html" import flashes %}<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sign in - PharmaCare</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head>
+<body><div class="login"><div class="lbox">
+<div class="lleft"><div class="logo">+</div><h2>PharmaCare</h2><p>Pharmacy Inventory &amp; Sales Management System</p>
+<ul><li>Live stock and expiry tracking</li><li>Fast, accurate billing</li><li>Purchasing and supplier records</li><li>Audit history of every change</li></ul>
+<p style="margin-top:40px;font-size:12px">CS220 Database Systems · NUST Islamabad</p></div>
+<div class="lright">
+{% if not first_run %}<div class="tabs"><a class="{{ 'on' if mode == 'signin' }}" href="{{ url_for('login', mode='signin') }}">Sign in</a><a class="{{ 'on' if mode == 'signup' }}" href="{{ url_for('login', mode='signup') }}">Create account</a></div>{% endif %}
+<h1>{% if mode == 'signup' %}{{ 'Create admin account' if first_run else 'Create account' }}{% else %}Admin sign in{% endif %}</h1>
+<p class="sub">{% if first_run %}First start: choose the administrator login for this pharmacy system.{% elif mode == 'signup' %}Register a new administrator account. You are signed in right after.{% else %}Enter your administrator account to open the pharmacy system.{% endif %}</p>
+{{ flashes() }}
+<form method="post" novalidate>{{ csrf_field() }}<input type="hidden" name="mode" value="{{ mode }}">
+{% if mode == 'signup' %}<div class="f"><label>Full name</label><input name="full_name" value="{{ request.form.full_name }}" placeholder="e.g. Pharmacy Manager"></div>{% endif %}
+<div class="f"><label>Username</label><input name="username" value="{{ request.form.username }}" autocomplete="username" placeholder="e.g. admin" autofocus></div>
+<div class="f"><label>Password</label><input type="password" name="password" autocomplete="{{ 'new-password' if mode == 'signup' else 'current-password' }}" placeholder="{{ 'At least 8 characters, letters and numbers' if mode == 'signup' else 'Your password' }}"></div>
+{% if mode == 'signup' %}<div class="f"><label>Confirm password</label><input type="password" name="confirm" autocomplete="new-password"></div>
+{% if need_code %}<div class="f"><label>Registration code</label><input type="password" name="code" placeholder="Ask the pharmacy owner"></div>{% endif %}{% endif %}
+<button class="btn p" style="width:100%;padding:12px;margin-top:6px">{{ 'Create account and continue' if mode == 'signup' else 'Sign in' }}</button></form>
+</div></div></div></body></html>

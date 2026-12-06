@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+gui_app/config.json
+*.log
+.env
+build/
+dist/
+*.spec

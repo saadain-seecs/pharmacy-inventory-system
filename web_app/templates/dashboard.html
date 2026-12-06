@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% from "macros.html" import table %}{% block content %}
+<h1>Dashboard</h1><p class="sub">Live figures from the database views.</p>
+<div class="grid">
+<div class="stat green"><small>Total revenue</small><b>{{ k.revenue|money }}</b><em>{{ k.bills }} bills</em></div>
+<div class="stat"><small>Medicines</small><b>{{ k.medicines }}</b><em>stock value {{ k.stock_value|money }}</em></div>
+<div class="stat orange"><small>Low stock</small><b>{{ k.low }}</b><em>below reorder level</em></div>
+<div class="stat orange"><small>Expiring in 30 days</small><b>{{ k.near }}</b><em>batches</em></div>
+<div class="stat red"><small>Expired on shelf</small><b>{{ k.expired }}</b><em>batches to remove</em></div></div>
+<div class="two"><div class="card"><h2>Revenue - last {{ days|length }} sales days</h2>
+<div class="chart">{% for d in days %}<div title="{{ d.sale_day }}: {{ d.revenue|money }}"><i style="height:{{ (d.revenue|float / peak * 100)|round|int }}%"></i>{{ d.sale_day.strftime('%d/%m') }}</div>{% endfor %}</div></div>
+<div class="card"><h2>Best sellers</h2>{{ table(top, moneycols=['revenue']) }}</div></div>
+<div class="two" style="margin-top:16px"><div class="card"><h2>Low stock</h2>{{ table(low) }}</div>
+<div class="card"><h2>Latest changes <a class="btn s" style="float:right" href="{{ url_for('audit') }}">Audit Log</a></h2>{{ table(recent, tags=['action']) }}</div></div>
+{% endblock %}

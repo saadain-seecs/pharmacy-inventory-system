@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% from "macros.html" import table %}{% block content %}
+<div class="top"><div><h1>Bill #{{ sale_id }}</h1><p class="sub">{{ lines[0].sale_date|fmt }} · {{ lines[0].customer }} · served by {{ lines[0].served_by }} · {{ lines[0].payment_method }}</p></div><a class="btn" href="{{ url_for('sales') }}">← Back to sales</a></div>
+<div class="card"><h2>Items</h2><div class="tw"><table><thead><tr><th>Medicine</th><th class="r">Qty</th><th class="r">Unit price</th><th class="r">Line total</th></tr></thead><tbody>
+{% for l in lines %}<tr><td>{{ l.product }}</td><td class="r">{{ l.quantity }}</td><td class="r">{{ l.unit_price|money }}</td><td class="r">{{ l.line_total|money }}</td></tr>{% endfor %}</tbody></table></div><div class="total">Total: {{ total|money }}</div></div>
+<div class="card"><h2>Which batches were used (oldest expiry first)</h2>{{ table(batches) }}</div>{% endblock %}
